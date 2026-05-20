@@ -1,0 +1,1573 @@
+:root {
+    /* Colores principales */
+    --color-primary: #D4AF37;        /* Oro mediterráneo */
+    --color-primary-dark: #B8860B;   /* Oro oscuro */
+    --color-secondary: #1a3a52;      /* Azul navy profundo */
+    --color-secondary-light: #2c5aa0; /* Azul claro */
+    --color-accent: #E74C3C;         /* Coral/rojo elegante */
+    --color-accent-light: #FF6B6B;   /* Coral claro */
+    
+    /* Neutros */
+    --color-dark: #1a1a1a;           /* Negro profundo */
+    --color-light: #f8f7f4;          /* Crema claro */
+    --color-white: #ffffff;
+    --color-gray-light: #e8e8e8;
+    --color-gray-medium: #999999;
+    --color-gray-dark: #333333;
+    
+    /* Gradientes */
+    --gradient-gold: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+    --gradient-dark: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%);
+    --gradient-overlay: linear-gradient(135deg, rgba(212, 175, 55, 0.9) 0%, rgba(184, 134, 11, 0.9) 100%);
+    
+    /* Tipografía */
+    --font-primary: 'Georgia', 'Garamond', serif;
+    --font-secondary: 'Segoe UI', 'Trebuchet MS', sans-serif;
+    
+    /* Tamaños */
+    --size-xs: 0.5rem;
+    --size-sm: 0.75rem;
+    --size-base: 1rem;
+    --size-lg: 1.5rem;
+    --size-xl: 2rem;
+    --size-2xl: 2.5rem;
+    --size-3xl: 3rem;
+    --size-4xl: 3.5rem;
+    
+    /* Espaciado */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --spacing-2xl: 4rem;
+    
+    /* Sombras */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
+    --shadow-xl: 0 12px 48px rgba(0, 0, 0, 0.25);
+    --shadow-gold: 0 8px 24px rgba(212, 175, 55, 0.3);
+    
+    /* Transiciones */
+    --transition-fast: 0.2s ease-in-out;
+    --transition-base: 0.3s ease-in-out;
+    --transition-slow: 0.5s ease-in-out;
+    
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+}
+
+/* =====================================================
+   2. RESET Y ESTILOS BASE
+   ===================================================== */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-secondary);
+    background-color: var(--color-light);
+    color: var(--color-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* =====================================================
+   3. TIPOGRAFÍA
+   ===================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-primary);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-secondary);
+}
+
+h1 {
+    font-size: var(--size-4xl);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    letter-spacing: -1px;
+}
+
+h2 {
+    font-size: var(--size-3xl);
+    position: relative;
+    display: inline-block;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 80px;
+    height: 3px;
+    background: var(--gradient-gold);
+    border-radius: 2px;
+}
+
+h3 {
+    font-size: var(--size-xl);
+    color: var(--color-secondary-light);
+}
+
+h4 {
+    font-size: var(--size-lg);
+}
+
+p {
+    margin-bottom: var(--spacing-md);
+    color: var(--color-gray-dark);
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: var(--transition-base);
+}
+
+a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+/* =====================================================
+   4. CONTENEDORES
+   ===================================================== */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+.container-nav {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+section {
+    padding: var(--spacing-2xl) 0;
+}
+
+section:nth-child(even) {
+    background-color: var(--color-white);
+}
+
+section:nth-child(odd) {
+    background-color: var(--color-light);
+}
+
+/* =====================================================
+   5. BOTONES
+   ===================================================== */
+
+.btn {
+    display: inline-block;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: none;
+    border-radius: var(--radius-lg);
+    font-family: var(--font-secondary);
+    font-size: var(--size-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-base);
+    text-align: center;
+    white-space: nowrap;
+    box-shadow: var(--shadow-md);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Variantes de botones */
+.btn-primary {
+    background: var(--gradient-gold);
+    color: var(--color-dark);
+    border: 2px solid var(--color-primary-dark);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #E8C547 0%, #C49A1A 100%);
+    color: var(--color-dark);
+}
+
+.btn-secondary {
+    background: var(--gradient-dark);
+    color: var(--color-white);
+    border: 2px solid var(--color-secondary);
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #0f2540 0%, #1a3a52 100%);
+    transform: translateY(-3px);
+}
+
+.btn-link {
+    background: none;
+    color: var(--color-primary);
+    padding: 0;
+    box-shadow: none;
+    font-weight: 600;
+    border-bottom: 2px solid var(--color-primary);
+    border-radius: 0;
+}
+
+.btn-link:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+/* =====================================================
+   6. HEADER Y NAVEGACIÓN
+   ===================================================== */
+
+#header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--color-white);
+    box-shadow: var(--shadow-lg);
+    border-bottom: 3px solid var(--color-primary);
+}
+
+.navbar {
+    padding: var(--spacing-md) 0;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo h1 {
+    font-size: var(--size-2xl);
+    margin-bottom: 0;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.logo .tagline {
+    font-size: var(--size-sm);
+    color: var(--color-secondary);
+    font-style: italic;
+    margin-top: 4px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.nav-menu a {
+    color: var(--color-secondary);
+    font-weight: 600;
+    font-size: var(--size-base);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-md);
+    transition: var(--transition-base);
+    position: relative;
+}
+
+.nav-menu a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-gold);
+    transition: var(--transition-base);
+}
+
+.nav-menu a:hover {
+    color: var(--color-primary);
+    background-color: rgba(212, 175, 55, 0.1);
+    text-decoration: none;
+}
+
+.nav-menu a:hover::before {
+    width: 100%;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: var(--size-xl);
+    cursor: pointer;
+    color: var(--color-secondary);
+}
+
+/* =====================================================
+   7. SECCIÓN HERO - IMPACTANTE
+   ===================================================== */
+
+.hero {
+    background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 50%, #1a3a52 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite;
+    color: var(--color-white);
+    padding: var(--spacing-2xl) 0;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: 600px;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(231, 76, 60, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hero .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-2xl);
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content {
+    animation: slideInLeft 1s ease-out;
+}
+
+.hero-content h1 {
+    color: var(--color-white);
+    font-size: var(--size-4xl);
+    margin-bottom: var(--spacing-md);
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+    letter-spacing: 2px;
+}
+
+.hero-content p {
+    color: var(--color-light);
+    font-size: var(--size-xl);
+    margin-bottom: var(--spacing-xl);
+    font-style: italic;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+    animation: slideInUp 1.2s ease-out;
+}
+
+.hero-buttons .btn {
+    font-size: var(--size-base);
+    padding: var(--spacing-md) var(--spacing-2xl);
+    box-shadow: var(--shadow-xl);
+}
+
+.hero-image {
+    animation: slideInRight 1s ease-out;
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    border-radius: var(--radius-xl);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+    border: 3px solid var(--color-primary);
+    transition: var(--transition-base);
+    margin: 0 auto;
+    display: block;
+}
+
+.hero-image img:hover {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: 0 20px 60px rgba(212, 175, 55, 0.5);
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================================
+   8. SECCIÓN ABOUT - ABOUT US
+   ===================================================== */
+
+.about {
+    padding: var(--spacing-2xl) 0;
+}
+
+.about .container {
+    text-align: center;
+}
+
+.about h2 {
+    margin-bottom: var(--spacing-xl);
+}
+
+.about > .container > p {
+    font-size: var(--size-lg);
+    max-width: 700px;
+    margin: 0 auto var(--spacing-2xl);
+    color: var(--color-gray-dark);
+    line-height: 1.8;
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-2xl);
+}
+
+.feature {
+    background: var(--color-white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-base);
+    border-top: 4px solid var(--color-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.feature::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+    transition: var(--transition-base);
+}
+
+.feature:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+    border-top-color: var(--color-accent);
+}
+
+.feature:hover::before {
+    left: 100%;
+}
+
+.feature h3 {
+    font-size: var(--size-xl);
+    margin-bottom: var(--spacing-md);
+    color: var(--color-secondary);
+}
+
+.feature p {
+    color: var(--color-gray-medium);
+}
+
+/* =====================================================
+   9. SECCIÓN MENÚ
+   ===================================================== */
+
+.menu-section {
+    padding: var(--spacing-2xl) 0;
+    background: linear-gradient(180deg, var(--color-light) 0%, var(--color-white) 100%);
+}
+
+.menu-section h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+}
+
+.menu-filters {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-2xl);
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: 2px solid var(--color-primary);
+    background: var(--color-white);
+    color: var(--color-secondary);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition-base);
+    font-size: var(--size-base);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--gradient-gold);
+    color: var(--color-dark);
+    border-color: var(--color-primary-dark);
+    transform: scale(1.05);
+    box-shadow: var(--shadow-gold);
+}
+
+.menu-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-xl);
+}
+
+.menu-item {
+    background: var(--color-white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border-left: 4px solid var(--color-primary);
+    transition: var(--transition-base);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.15), transparent);
+    transition: var(--transition-base);
+    pointer-events: none;
+}
+
+.menu-item:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-xl);
+    border-left-color: var(--color-accent);
+}
+
+.menu-item:hover::before {
+    right: -10%;
+}
+
+.menu-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.menu-item h3 {
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--size-lg);
+}
+
+.menu-item .description {
+    color: var(--color-gray-medium);
+    font-size: var(--size-sm);
+    margin-bottom: var(--spacing-md);
+    font-style: italic;
+}
+
+.menu-item .price {
+    font-size: var(--size-lg);
+    color: var(--color-primary);
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(212, 175, 55, 0.2);
+}
+
+/* Badges de restricciones dietarias */
+.dietary-badges {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+    margin-top: var(--spacing-md);
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(212, 175, 55, 0.2);
+    color: var(--color-primary);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-size: var(--size-sm);
+    font-weight: 600;
+    border: 1px solid var(--color-primary);
+}
+
+/* =====================================================
+   10. SECCIÓN SERVICIOS
+   ===================================================== */
+
+.services {
+    padding: var(--spacing-2xl) 0;
+}
+
+.services h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-xl);
+}
+
+.service-card {
+    background: linear-gradient(135deg, var(--color-white) 0%, rgba(212, 175, 55, 0.05) 100%);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    border: 2px solid transparent;
+    transition: var(--transition-base);
+    position: relative;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-gold);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: var(--transition-base);
+}
+
+.service-card:hover {
+    transform: translateY(-12px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--color-primary);
+    background: linear-gradient(135deg, var(--color-white) 0%, rgba(212, 175, 55, 0.1) 100%);
+}
+
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.service-card h3 {
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+.service-card p {
+    color: var(--color-gray-medium);
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.8;
+}
+
+.btn-link {
+    display: inline-block;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+/* =====================================================
+   11. FORMULARIOS
+   ===================================================== */
+
+.form-reservation,
+.form-catering {
+    background: var(--color-white);
+    padding: var(--spacing-2xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    max-width: 600px;
+    margin: var(--spacing-xl) auto 0;
+    border-top: 4px solid var(--color-primary);
+}
+
+.form-catering {
+    max-width: 700px;
+}
+
+.form-catering h3 {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    color: var(--color-secondary);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+label {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-secondary);
+    font-weight: 600;
+    font-size: var(--size-base);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="time"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 2px solid var(--color-gray-light);
+    border-radius: var(--radius-md);
+    font-family: var(--font-secondary);
+    font-size: var(--size-base);
+    color: var(--color-dark);
+    background-color: var(--color-light);
+    transition: var(--transition-base);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus,
+input[type="time"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background-color: var(--color-white);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+select {
+    cursor: pointer;
+}
+
+/* =====================================================
+   12. SECCIÓN CATERING
+   ===================================================== */
+
+.catering {
+    padding: var(--spacing-2xl) 0;
+}
+
+.catering h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: var(--size-lg);
+    color: var(--color-gray-medium);
+    margin-bottom: var(--spacing-2xl);
+    font-style: italic;
+}
+
+.catering-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
+}
+
+.catering-card {
+    background: linear-gradient(135deg, var(--color-white) 0%, rgba(231, 76, 60, 0.05) 100%);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border-left: 4px solid var(--color-accent);
+    transition: var(--transition-base);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.catering-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.catering-card-content {
+    padding: var(--spacing-xl);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.catering-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+    border-left-color: var(--color-primary);
+}
+
+.catering-card h3 {
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-md);
+    font-size: var(--size-lg);
+}
+
+.catering-card p {
+    color: var(--color-gray-medium);
+    margin-bottom: var(--spacing-md);
+}
+
+.catering-card ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.catering-card li {
+    padding: var(--spacing-sm) 0;
+    padding-left: var(--spacing-lg);
+    color: var(--color-gray-dark);
+    position: relative;
+}
+
+.catering-card li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+/* =====================================================
+   13. SECCIÓN NUESTRO CHEF
+   ===================================================== */
+
+.chefs {
+    padding: var(--spacing-2xl) 0;
+    background: var(--color-white);
+}
+
+.chefs h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+}
+
+.chefs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--spacing-xl);
+}
+
+.chef-card {
+    background: var(--color-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-base);
+    border-top: 4px solid var(--color-primary);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.chef-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+}
+
+.chef-info {
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.chef-info h3 {
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--size-lg);
+}
+
+.chef-title {
+    color: var(--color-primary);
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+    font-size: var(--size-sm);
+    text-transform: uppercase;
+}
+
+.chef-info p {
+    color: var(--color-gray-medium);
+    margin-bottom: var(--spacing-md);
+    flex-grow: 1;
+}
+
+.chef-specialty {
+    color: var(--color-secondary);
+    font-weight: 600;
+    font-style: italic;
+    border-left: 3px solid var(--color-primary);
+    padding-left: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.chef-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+    border-top-color: var(--color-accent);
+}
+
+/* =====================================================
+   14. SECCIÓN TESTIMONIOS
+   ===================================================== */
+
+.testimonials {
+    padding: var(--spacing-2xl) 0;
+    background: linear-gradient(135deg, var(--color-light) 0%, rgba(212, 175, 55, 0.1) 100%);
+}
+
+.testimonials h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-xl);
+}
+
+.testimonial-card {
+    background: var(--color-white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border-top: 3px solid var(--color-primary);
+    transition: var(--transition-base);
+    text-align: center;
+    position: relative;
+}
+
+.testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    font-size: 4rem;
+    color: var(--color-primary);
+    opacity: 0.3;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.testimonial-card .stars {
+    font-size: var(--size-lg);
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+    letter-spacing: 4px;
+}
+
+.testimonial-card .text {
+    color: var(--color-gray-dark);
+    font-style: italic;
+    margin-bottom: var(--spacing-md);
+    line-height: 1.8;
+}
+
+.testimonial-card .author {
+    color: var(--color-secondary);
+    font-weight: 700;
+    font-size: var(--size-base);
+}
+
+.testimonial-card .event-type {
+    color: var(--color-primary);
+    font-size: var(--size-sm);
+    margin-top: var(--spacing-md);
+}
+
+/* =====================================================
+   15. FOOTER
+   ===================================================== */
+
+#footer {
+    background: var(--color-secondary);
+    color: var(--color-white);
+    padding: var(--spacing-2xl) 0 var(--spacing-lg);
+    border-top: 3px solid var(--color-primary);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+}
+
+.footer-section h4 {
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+    font-size: var(--size-lg);
+}
+
+.footer-section p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: var(--spacing-sm);
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: var(--spacing-sm);
+}
+
+.footer-section a {
+    color: var(--color-primary);
+    transition: var(--transition-base);
+}
+
+.footer-section a:hover {
+    color: var(--color-accent-light);
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    padding-top: var(--spacing-lg);
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-bottom p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: var(--spacing-sm);
+}
+
+.footer-bottom a {
+    color: var(--color-primary);
+}
+
+/* =====================================================
+   16. UTILIDADES
+   ===================================================== */
+
+.text-center {
+    text-align: center;
+}
+
+.text-primary {
+    color: var(--color-primary);
+}
+
+.text-secondary {
+    color: var(--color-secondary);
+}
+
+.mt {
+    margin-top: var(--spacing-lg);
+}
+
+.mb {
+    margin-bottom: var(--spacing-lg);
+}
+
+.hidden {
+    display: none;
+}
+
+/* =====================================================
+   17. RESPONSIVE DESIGN - TABLETS (768px y menores)
+   ===================================================== */
+
+@media (max-width: 768px) {
+    :root {
+        --size-4xl: 2.5rem;
+        --size-3xl: 2rem;
+        --size-2xl: 1.5rem;
+    }
+
+    .container-nav {
+        flex-wrap: wrap;
+        gap: var(--spacing-md);
+    }
+
+    .logo {
+        flex-direction: row;
+        gap: var(--spacing-sm);
+        width: 100%;
+        order: 1;
+    }
+
+    .logo h1 {
+        font-size: var(--size-xl);
+    }
+
+    .logo .tagline {
+        font-size: var(--size-sm);
+    }
+
+    .nav-menu {
+        gap: var(--spacing-md);
+        width: 100%;
+        order: 3;
+        margin-top: var(--spacing-md);
+    }
+
+    .nav-menu a {
+        padding: var(--spacing-sm);
+        font-size: var(--size-sm);
+    }
+
+    .menu-toggle {
+        display: block;
+        order: 2;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: var(--spacing-xl) 0;
+    }
+
+    .hero .container {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+
+    .hero-content h1 {
+        font-size: var(--size-2xl);
+    }
+
+    .hero-content p {
+        font-size: var(--size-base);
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-image img {
+        max-width: 280px;
+    }
+
+    section {
+        padding: var(--spacing-xl) 0;
+    }
+
+    h2 {
+        font-size: var(--size-2xl);
+    }
+
+    h2::after {
+        width: 60px;
+    }
+
+    .about-features {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-items {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-item img {
+        height: 180px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .catering-types {
+        grid-template-columns: 1fr;
+    }
+
+    .catering-card img {
+        height: 130px;
+    }
+
+    .chefs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chef-image {
+        height: 200px;
+    }
+
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-reservation,
+    .form-catering {
+        padding: var(--spacing-lg);
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-lg);
+    }
+}
+
+/* =====================================================
+   18. RESPONSIVE DESIGN - MÓVILES (480px y menores)
+   ===================================================== */
+
+@media (max-width: 480px) {
+    :root {
+        --size-4xl: 2rem;
+        --size-3xl: 1.5rem;
+        --size-xl: 1.25rem;
+        --spacing-2xl: 2rem;
+        --spacing-xl: 1.5rem;
+    }
+
+    .container,
+    .container-nav {
+        padding: 0 var(--spacing-md);
+    }
+
+    h1 {
+        font-size: var(--size-2xl);
+    }
+
+    h2 {
+        font-size: var(--size-xl);
+    }
+
+    .nav-menu {
+        gap: var(--spacing-sm);
+        font-size: var(--size-sm);
+    }
+
+    .nav-menu a {
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+
+    .hero {
+        min-height: auto;
+    }
+
+    .hero-content h1 {
+        font-size: var(--size-2xl);
+    }
+
+    .hero-content p {
+        font-size: var(--size-sm);
+    }
+
+    .hero-buttons {
+        gap: var(--spacing-md);
+    }
+
+    .hero-buttons .btn {
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: var(--size-sm);
+    }
+
+    .hero-image img {
+        max-width: 200px;
+    }
+
+    .feature {
+        padding: var(--spacing-lg);
+    }
+
+    .menu-filters {
+        gap: var(--spacing-sm);
+    }
+
+    .filter-btn {
+        padding: var(--spacing-xs) var(--spacing-md);
+        font-size: var(--size-sm);
+    }
+
+    .menu-item img {
+        height: 150px;
+    }
+
+    .form-reservation,
+    .form-catering {
+        padding: var(--spacing-lg);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="time"],
+    input[type="number"],
+    select,
+    textarea {
+        padding: var(--spacing-md);
+        font-size: 16px; /* Evita zoom en iOS */
+    }
+
+    .btn {
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: var(--size-sm);
+    }
+
+    .catering-card {
+        padding: 0;
+    }
+
+    .catering-card img {
+        height: 120px;
+    }
+
+    .catering-card-content {
+        padding: var(--spacing-lg);
+    }
+
+    .chef-image {
+        height: 150px;
+    }
+
+    .testimonial-card::before {
+        font-size: 2.5rem;
+        left: 10px;
+        top: -10px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+
+    .footer-bottom {
+        font-size: var(--size-sm);
+    }
+}
+
+/* =====================================================
+   19. ANIMACIONES Y TRANSICIONES
+   ===================================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.animate-bounce {
+    animation: bounce 2s ease-in-out infinite;
+}
+
+/* =====================================================
+   20. ACCESIBILIDAD
+   ===================================================== */
+
+/* Focus visible para navegación con teclado */
+*:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+}
+
+/* Respeta preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Alto contraste */
+@media (prefers-contrast: more) {
+    button,
+    a,
+    input,
+    select,
+    textarea {
+        border-width: 2px;
+    }
+}
+
+/* =====================================================
+   21. ESTADOS ESPECIALES
+   ===================================================== */
+
+/* Elementos deshabilitados */
+input:disabled,
+select:disabled,
+textarea:disabled {
+    background-color: var(--color-gray-light);
+    color: var(--color-gray-medium);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn:disabled:hover {
+    transform: none;
+    box-shadow: var(--shadow-md);
+}
+
+/* =====================================================
+   22. ESTILOS DE IMPRESIÓN
+   ===================================================== */
+
+@media print {
+    header,
+    nav,
+    .menu-toggle,
+    .btn {
+        display: none;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    a {
+        text-decoration: underline;
+        color: black;
+    }
+
+    h2,
+    h3 {
+        page-break-after: avoid;
+    }
+
+    .menu-item,
+    .catering-card,
+    .chef-card {
+        page-break-inside: avoid;
+    }
+}

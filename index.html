@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BuenSabor - Restaurante de cocina mediterránea con servicio de catering para eventos">
+    <meta name="author" content="Estudiante - Evaluación Sumativa">
+    <title>BuenSabor - Restaurante Mediterráneo & Catering</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEADER / BARRA DE NAVEGACIÓN -->
+    <header id="header">
+        <nav class="navbar">
+            <div class="container-nav">
+                <!-- LOGO / NOMBRE DEL RESTAURANTE -->
+                <div class="logo">
+                    <h1>🍽️ BuenSabor</h1>
+                </div>
+
+                <!-- LINKS DE NAVEGACIÓN -->
+                <ul class="nav-menu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#menu">Menú</a></li>
+                    <li><a href="#catering">Catering</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="solicitud.html" class="nav-solicitar">Solicitar</a></li>
+                </ul>
+                <button class="menu-toggle">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- SECCIÓN HERO -->
+        <section id="inicio" class="hero">
+            <div class="hero-background">
+                <img src="https://www.ledyilighting.com/wp-content/uploads/2024/07/Restaurant-Lighting-Ideas-1-scaled.jpg" alt="Ambiente del restaurante BuenSabor" class="hero-bg-img">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <h1>BuenSabor</h1>
+                <p class="slogan">Experimenta la auténtica gastronomía mediterránea en cada bocado</p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-primary">Ver Menú</a>
+                    <a href="solicitud.html" class="btn btn-secondary">Solicitar Reserva o Catering</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN MENÚ DESTACADO -->
+        <section id="menu" class="menu-section">
+            <div class="container">
+                <h2>Nuestro Menú Destacado</h2>
+                <p class="section-subtitle">Los platos más representativos de nuestra cocina mediterránea</p>
+
+                <!-- FILTROS DE CATEGORÍA -->
+                <div class="menu-filters">
+                    <button class="filter-btn active" data-filter="todos">Todos</button>
+                    <button class="filter-btn" data-filter="entradas">Entradas</button>
+                    <button class="filter-btn" data-filter="platos-principales">Platos Principales</button>
+                    <button class="filter-btn" data-filter="postres">Postres</button>
+                </div>
+
+                <!-- GRID DE PLATOS -->
+                <div class="menu-items" id="menuItems">
+                    <!-- ENTRADAS -->
+                    <article class="menu-item" data-category="entradas">
+                        <div class="menu-item-image">
+                            <img src="https://img.freepik.com/fotos-premium/hummus-pan-tostado-merienda-saludable-comida-vegetariana-hummus-garbanzos_72753-2059.jpg" alt="Hummus de Garbanzos">
+                            <div class="menu-item-badge vegano">Vegano</div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>Hummus de Garbanzos</h3>
+                            <p class="description">Puré cremoso de garbanzos con tahini, limón, ajo y aceite de oliva virgen extra</p>
+                            <div class="dietary-tags">
+                                <span class="tag vegano">🌱 Vegano</span>
+                                <span class="tag sin-tacc">🌾 Sin TACC</span>
+                            </div>
+                            <p class="price">$8.50</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-item" data-category="entradas">
+                        <div class="menu-item-image">
+                            <img src="https://www.karu.com.py/storage/productos/1648646046.jpg" alt="Tabla de Quesos y Embutidos">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>Tabla de Quesos y Embutidos</h3>
+                            <p class="description">Selección de quesos artesanales, jamón serrano y aceitunas frescas</p>
+                            <div class="dietary-tags">
+                                <span class="tag sin-tacc">🌾 Sin TACC</span>
+                            </div>
+                            <p class="price">$14.00</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-item" data-category="entradas">
+                        <div class="menu-item-image">
+                            <img src="https://recetasdehonduras.org/wp-content/uploads/2022/02/Receta-de-camarones-al-ajillo-e1645276146732-768x695.jpg" alt="Camarones al Ajillo">
+                            <div class="menu-item-badge sin-lactosa">Sin Lactosa</div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>Camarones al Ajillo</h3>
+                            <p class="description">Camarones frescos salteados con ajo, perejil y aceite de oliva</p>
+                            <div class="dietary-tags">
+                                <span class="tag sin-lactosa">🥛 Sin Lactosa</span>
+                                <span class="tag sin-tacc">🌾 Sin TACC</span>
+                            </div>
+                            <p class="price">$12.50</p>
+                        </div>
+                    </article>
+
+                    <!-- PLATOS PRINCIPALES -->
+                    <article class="menu-item" data-category="platos-principales">
+                        <div class="menu-item-image">
+                            <img src="https://tse1.mm.bing.net/th/id/OIP.xZjQI1hs8l9qH19kXXjIywHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Branzino al Horno">
+                            <div class="menu-item-badge sin-lactosa">Sin Lactosa</div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>Branzino al Horno</h3>
+                            <p class="description">Pez espada fresco marinado con hierbas mediterráneas, limón y romero, acompañado de vegetales asados</p>
+                            <div class="dietary-tags">
+                                <span class="tag sin-lactosa">🥛 Sin Lactosa</span>
+                                <span class="tag sin-tacc">🌾 Sin TACC</span>
+                            </div>
+                            <p class="price">$22.00</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-item" data-category="platos-principales">
+                        <div class="menu-item-image">
+                            <img src="https://pierorestaurante.com/wp-content/uploads/2022/11/pata-corder-lechal-hecha.jpeg" alt="Cordero Lechal a la Hierbabuena">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>Cordero Lechal a la Hierbabuena</h3>
+                            <p class="description">Cordero tierno marinado en hierbabuena, limón y aceite de oliva, servido con puré de papas</p>
+                            <div class="dietary-tags">
+                                <span class="tag sin-tacc">🌾 Sin TACC</span>
+                            </div>
+                            <p class="price">$24.50</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-item" data-category="platos-principales">
+                        <div class="menu-item-image">
+                            <img src="https://saboresitalianos.net/wp-content/uploads/deliciosa-pasta-mariscos-receta.webp" alt="Pasta Fresca con Mariscos">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>Pasta Fresca con Mariscos</h3>
+                            <p class="description">Tagliatelle casera con langostinos, mejillones, almejas y salsa de tomate fresco</p>
+                            <div class="dietary-tags">
+                            </div>
+                            <p class="price">$19.00</p>
+                        </div>
+                    </article>
+
+                    <!-- POSTRES -->
+                    <article class="menu-item" data-category="postres">
+                        <div class="menu-item-image">
+                            <img src="https://th.bing.com/th/id/R.2bc00fb522fbd11cdabbef08d93c2da4?rik=KBBLYiEet%2bL%2fmg&pid=ImgRaw&r=0" alt="Tiramisú Tradicional">
+                            <div class="menu-item-badge">Popular</div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>Tiramisú Tradicional</h3>
+                            <p class="description">Dulce de queso mascarpone, café y cacao, preparado según la receta italiana auténtica</p>
+                            <div class="dietary-tags">
+                                <span class="tag sin-tacc">🌾 Sin TACC</span>
+                            </div>
+                            <p class="price">$7.50</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-item" data-category="postres">
+                        <div class="menu-item-image">
+                            <img src="https://th.bing.com/th/id/R.b583c48d158fabefb4cbf7e56b2470f2?rik=ebea7K1WqYbepw&riu=http%3a%2f%2fcocinaaldia.com%2fwp-content%2fuploads%2f2016%2f06%2fPanna-cotta-con-salsa-de-frambuesas-2_Cocina-al-di.jpg&ehk=D63vDkUQZyC35wil%2b%2bQQhMgrbRUx1iQS0W6dWIkLPXE%3d&risl=&pid=ImgRaw&r=0" alt="Panna Cotta de Frambuesa">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>Panna Cotta de Frambuesa</h3>
+                            <p class="description">Crema italiana suave con cobertura de frutos rojos frescos y coulis de frambuesa</p>
+                            <div class="dietary-tags">
+                                <span class="tag sin-tacc">🌾 Sin TACC</span>
+                            </div>
+                            <p class="price">$8.00</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-item" data-category="postres">
+                        <div class="menu-item-image">
+                            <img src="https://recetadcocina.com/wp-content/uploads/2025/05/Image_fx-3-6.png" alt="Baklava de Pistachos">
+                            <div class="menu-item-badge vegano">Vegano</div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>Baklava de Pistachos</h3>
+                            <p class="description">Hojaldre crujiente relleno de pistachos tostados y miel, sabor mediterráneo auténtico</p>
+                            <div class="dietary-tags">
+                                <span class="tag vegano">🌱 Vegano</span>
+                            </div>
+                            <p class="price">$9.00</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN SERVICIOS DE CATERING -->
+        <section id="catering" class="catering-section">
+            <div class="container">
+                <h2>Servicios de Catering</h2>
+                <p class="section-subtitle">Personalizamos nuestros servicios para cada tipo de evento</p>
+
+                <div class="catering-types">
+                    <!-- CASAMIENTOS Y FIESTAS DE 15 -->
+                    <div class="catering-card">
+                        <div class="catering-icon">💍</div>
+                        <h3>Casamientos y Fiestas de 15</h3>
+                        <p>Hagamos de tu día especial una experiencia gastronómica inolvidable. Menú personalizado para tu celebración.</p>
+                        <div class="catering-details">
+                            <p><strong>Capacidad:</strong> 50 - 300 comensales</p>
+                            <ul class="catering-features">
+                                <li>Menú de 5+ servicios</li>
+                                <li>Sommelier para maridaje</li>
+                                <li>Diseño de mesa personalizado</li>
+                                <li>Coordinación completa del evento</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- EVENTOS CORPORATIVOS -->
+                    <div class="catering-card">
+                        <div class="catering-icon">💼</div>
+                        <h3>Eventos Corporativos y Reuniones</h3>
+                        <p>Impresiona a tus clientes y colaboradores con nuestros servicios de catering profesional de excelencia.</p>
+                        <div class="catering-details">
+                            <p><strong>Capacidad:</strong> 30 - 500 comensales</p>
+                            <ul class="catering-features">
+                                <li>Opción buffet o servicio a mesa</li>
+                                <li>Bebidas y servicio de barra</li>
+                                <li>Coordinación con tu equipo</li>
+                                <li>Menú adaptado a requerimientos dietéticos</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- CUMPLEAÑOS Y CELEBRACIONES -->
+                    <div class="catering-card">
+                        <div class="catering-icon">🎂</div>
+                        <h3>Cumpleaños y Celebraciones Familiares</h3>
+                        <p>Menú especial adaptado a la edad y preferencias del festejado. Hagamos especial tu celebración.</p>
+                        <div class="catering-details">
+                            <p><strong>Capacidad:</strong> 15 - 150 comensales</p>
+                            <ul class="catering-features">
+                                <li>Entrada + Plato Principal + Postre</li>
+                                <li>Servicio de mozos incluido</li>
+                                <li>Montaje de mesas personalizado</li>
+                                <li>Torta o postre especial</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- DESAYUNOS Y COFFEE BREAKS -->
+                    <div class="catering-card">
+                        <div class="catering-icon">☕</div>
+                        <h3>Desayunos y Coffee Breaks</h3>
+                        <p>Perfecto para reuniones matutinas, seminarios y eventos corporativos con servicio ágil y profesional.</p>
+                        <div class="catering-details">
+                            <p><strong>Capacidad:</strong> 20 - 200 comensales</p>
+                            <ul class="catering-features">
+                                <li>Desayuno completo o coffee break</li>
+                                <li>Bebidas calientes y frías variadas</li>
+                                <li>Opciones saladas y dulces</li>
+                                <li>Montaje y desmontaje rápido</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="catering-cta">
+                    <a href="solicitud.html" class="btn btn-primary">Solicitar Cotización de Catering</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN NUESTRO CHEF -->
+        <section class="chefs">
+            <div class="container">
+                <h2>Nuestro Chef</h2>
+                <div class="chefs-grid">
+                    
+                    <!-- CHEF 1 -->
+                    <div class="chef-card">
+                        <img src="https://estudiarcocina.com/wp-content/uploads/2023/01/Que-es-un-chef-y-cuales-son-sus-funciones-1024x576.jpg" alt="Marco Rossi" class="chef-image">
+                        <div class="chef-info">
+                            <h3>Marco Rossi</h3>
+                            <p class="chef-title">Chef Ejecutivo y Fundador</p>
+                            <p>Con más de 20 años de experiencia en cocina francesa e italiana, Marco ha trabajado en los mejores restaurantes de París, Roma y Barcelona...</p>
+                            <p class="chef-specialty">🍽️ Especialidad: Cocina Mediterránea</p>
+                        </div>
+                    </div>
+        
+                    <!-- CHEF 2 -->
+                    <div class="chef-card">
+                        <img src="https://img.freepik.com/free-photo/chef-cooking-kitchen-while-wearing-professional-attire_23-2151208316.jpg" alt="Lucía Moretti" class="chef-image">
+                        <div class="chef-info">
+                            <h3>Lucía Moretti</h3>
+                            <p class="chef-title">Sous Chef - Repostería</p>
+                            <p>Especialista en repostería con 12 años de experiencia. Lucía combina técnicas clásicas con presentaciones modernas...</p>
+                            <p class="chef-specialty">🎂 Especialidad: Repostería Italiana y Postres</p>
+                        </div>
+                    </div>
+        
+                    <!-- CHEF 3 -->
+                    <div class="chef-card">
+                        <img src="https://img.freepik.com/free-photo/chef-cooking-kitchen-while-wearing-professional-attire_23-2151208316.jpg" alt="Giovanni Silva" class="chef-image">
+                        <div class="chef-info">
+                            <h3>Giovanni Silva</h3>
+                            <p class="chef-title">Sous Chef - Carnes</p>
+                            <p>Experto en carnes con formación en Argentina y España. Giovanni domina técnicas de ahumado y marinados...</p>
+                            <p class="chef-specialty">🥩 Especialidad: Carnes y Asados</p>
+                        </div>
+                    </div>
+        
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN TESTIMONIOS -->
+        <section id="testimonios" class="testimonials-section">
+            <div class="container">
+                <h2>Testimonios de Nuestros Clientes</h2>
+                
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="stars">★★★★★</div>
+                            <p class="event-type">Cena en Restaurante</p>
+                        </div>
+                        <p class="testimonial-text">
+                            "La comida estuvo exquisita y el servicio fue impecable. Cada plato fue una sorpresa deliciosa. 
+                            Definitivamente volveremos con amigos. ¡BuenSabor es ahora nuestro restaurante favorito!"
+                        </p>
+                        <p class="author">— María González García</p>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="stars">★★★★★</div>
+                            <p class="event-type">Evento Corporativo</p>
+                        </div>
+                        <p class="testimonial-text">
+                            "El catering para nuestro evento corporativo fue un éxito total. Nuestros clientes y colaboradores 
+                            quedaron fascinados con la calidad de los platos y la profesionalidad del servicio. Muy recomendado."
+                        </p>
+                        <p class="author">— Juan López, Gerente de Eventos - Empresa XYZ</p>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="stars">★★★★★</div>
+                            <p class="event-type">Casamiento</p>
+                        </div>
+                        <p class="testimonial-text">
+                            "Marco y su equipo hicieron de nuestro casamiento un momento culinario inolvidable. Cada detalle 
+                            fue perfecto, desde el menú personalizado hasta la presentación de cada plato. ¡Gracias BuenSabor!"
+                        </p>
+                        <p class="author">— Ana Martínez & Carlos Fernández</p>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="stars">★★★★★</div>
+                            <p class="event-type">Cumpleaños</p>
+                        </div>
+                        <p class="testimonial-text">
+                            "Celebramos el cumpleaños de mi hijo en BuenSabor y fue espectacular. Los chicos disfrutaron muchísimo 
+                            de la comida, y los adultos también. Marco nos sugirió un menú personalizado que fue un acierto total."
+                        </p>
+                        <p class="author">— Patricia Rodríguez, Mamá de Maximiliano</p>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="stars">★★★★★</div>
+                            <p class="event-type">Fiesta de 15</p>
+                        </div>
+                        <p class="testimonial-text">
+                            "El catering para la fiesta de 15 de mi hija fue perfecto. Los platos eran hermosos, deliciosos 
+                            y la presentación fue de primera categoría. Todos los invitados preguntaban por el restaurante."
+                        </p>
+                        <p class="author">— Alejandra Cortés</p>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="stars">★★★★★</div>
+                            <p class="event-type">Coffee Break Corporativo</p>
+                        </div>
+                        <p class="testimonial-text">
+                            "Para nuestro seminario de capacitación solicitamos un coffee break. El servicio fue puntual, 
+                            profesional y la calidad de productos impecable. Definitivamente los volveremos a contratar."
+                        </p>
+                        <p class="author">— Roberto Mendez, Director de Recursos Humanos</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- NOMBRE Y LOGO DEL RESTAURANTE -->
+                <div class="footer-section">
+                    <h3>🍽️ BuenSabor</h3>
+                    <p>Cocina Mediterránea & Catering para Eventos</p>
+                    <p class="footer-tagline">Calidad, Sabor y Excelencia en cada plato</p>
+                </div>
+
+                <!-- HORARIOS -->
+                <div class="footer-section">
+                    <h4>Horarios</h4>
+                    <div class="horarios">
+                        <p><strong>Salón Restaurante:</strong></p>
+                        <ul>
+                            <li>Lunes - Jueves: 12:00 - 23:00</li>
+                            <li>Viernes - Sábado: 12:00 - 00:30</li>
+                            <li>Domingo: 12:00 - 22:00</li>
+                        </ul>
+                        <p><strong>Servicio de Catering:</strong></p>
+                        <ul>
+                            <li>Consultas: De lunes a domingo</li>
+                            <li>Servicio: Según fecha acordada</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- CONTACTO -->
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <ul class="contact-info">
+                        <li>📍 <strong>Dirección:</strong> Avenida Gastronomía 456, Ciudad del Buen Comer</li>
+                        <li>📞 <strong>Teléfono:</strong> +34 912 345 678</li>
+                        <li>📧 <strong>Email:</strong> <a href="mailto:info@buensabor.com">info@buensabor.com</a></li>
+                        <li>💬 <strong>WhatsApp:</strong> <a href="https://wa.me/34912345678" target="_blank">+34 912 345 678</a></li>
+                    </ul>
+                </div>
+
+                <!-- REDES SOCIALES -->
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <ul class="social-links">
+                        <li><a href="https://facebook.com/buensabor" target="_blank" title="Facebook">📘 Facebook</a></li>
+                        <li><a href="https://instagram.com/buensabor" target="_blank" title="Instagram">📷 Instagram</a></li>
+                        <li><a href="https://twitter.com/buensabor" target="_blank" title="Twitter">𝕏 Twitter</a></li>
+                        <li><a href="https://tiktok.com/@buensabor" target="_blank" title="TikTok">🎵 TikTok</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FOOTER BOTTOM -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 BuenSabor - Restaurante Mediterráneo & Catering. Todos los derechos reservados.</p>
+                <p>Desarrollado con asistencia de <a href="prompts.txt">GitHub Copilot</a> | <a href="solicitud.html">Solicitar Reserva o Catering</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="js/main.js"></script>
+</body>
+</html>
